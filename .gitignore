@@ -1,0 +1,8 @@
+# Fichiers generes par NVC
+work/
+*.fst
+*.vcd
+*.ghw
+
+# macOS
+.DS_Store

@@ -1,0 +1,40 @@
+library IEEE;
+use IEEE.std_logic_1164.all;
+use IEEE.numeric_std.all;
+
+
+entity exercise is
+    port(
+    message: in std_logic_vector(31 downto 0);
+    word: out std_logic_vector(31 downto 0)
+    );
+end entity exercise;
+
+
+architecture structural of exercise is 
+variable nbof1 : integer range 0 to 31 :=0;
+variable nbof0 : integer range 0 to 31 :=0;
+
+begin
+    for i in 0 to 7 loop
+        word(i) <= message(7 - i);   -- le bit 7 du label part en premier
+    end loop;
+
+    for j in 8 to 30 loop
+        word(i) <= message(i);
+    end loop;
+
+    for k in to 32 loop
+        if word(0)= 0 then
+            nbof1 := nbof1 + 1;
+        else
+            nbof0 := nbof0 + 1;
+    enf loop;
+
+    if (nbof1 % 2) = 0 then
+        word(31)= 1;
+    else 
+        word(31)=0;
+        
+
+
